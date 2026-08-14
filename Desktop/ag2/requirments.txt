@@ -1,6 +1,0 @@
-fastapi
-uvicorn
-websockets
-pillow
-pandas
-openpyxl

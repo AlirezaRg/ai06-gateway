@@ -1,0 +1,307 @@
+{
+  "app": {
+    "name": "RentSmart Dubai",
+    "tagline": "Know your rights. Rent smarter in Dubai."
+  },
+  "nav": {
+    "home": "Home",
+    "calculator": "Rent Calculator",
+    "ejari": "Ejari Assistant",
+    "cheques": "Cheque Planner",
+    "maintenance": "Maintenance",
+    "contract": "Contract Review",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "dashboard": "Dashboard"
+  },
+  "common": {
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "retry": "Try again",
+    "save": "Save",
+    "cancel": "Cancel",
+    "next": "Next",
+    "back": "Back",
+    "submit": "Submit",
+    "delete": "Delete",
+    "edit": "Edit",
+    "upload": "Upload",
+    "close": "Close",
+    "share": "Share",
+    "download": "Download",
+    "aed": "AED",
+    "days": "days",
+    "required": "This field is required",
+    "optional": "Optional",
+    "yes": "Yes",
+    "no": "No",
+    "viewAll": "View all",
+    "getStarted": "Get started",
+    "learnMore": "Learn more"
+  },
+  "landing": {
+    "hero": {
+      "badge": "Free · No sign-up required",
+      "title": "Your rental journey in Dubai, simplified.",
+      "subtitle": "RentSmart Dubai helps tenants check RERA rent increases, register Ejari, plan cheque payments, track maintenance, and review contracts with AI — all in one place.",
+      "cta": "Check my rent increase",
+      "ctaSecondary": "Explore the tools"
+    },
+    "journey": {
+      "title": "Everything you need, from move-in to renewal",
+      "subtitle": "One tenant-first platform for the entire Dubai rental lifecycle."
+    },
+    "features": {
+      "rera": {
+        "title": "RERA Rent Increase Calculator",
+        "description": "Instantly check if your landlord's proposed increase is legal under Decree 43/2013, and see the maximum rent they can charge."
+      },
+      "ejari": {
+        "title": "Ejari Assistant",
+        "description": "A guided step-by-step wizard with document checklist and uploads to register your tenancy contract."
+      },
+      "cheques": {
+        "title": "Cheque Planner",
+        "description": "Plan 1, 2, or 4-cheque payment schedules and never miss a due date again."
+      },
+      "maintenance": {
+        "title": "Maintenance Tracker",
+        "description": "Log issues with photos and track them from open to resolved, with SLA alerts."
+      },
+      "contract": {
+        "title": "AI Contract Review",
+        "description": "Upload your tenancy contract and get an instant AI-powered risk report against Dubai tenancy law."
+      }
+    },
+    "trust": {
+      "title": "Built for tenants, grounded in the law",
+      "description": "Our calculations follow Dubai Decree No. 43 of 2013 on determining increases in real property rent. RentSmart Dubai provides informational guidance and does not constitute legal advice."
+    },
+    "footer": {
+      "rights": "All rights reserved.",
+      "disclaimer": "RentSmart Dubai is an independent tool and is not affiliated with RERA, Dubai Land Department, or Ejari. Always verify with official sources."
+    }
+  },
+  "calculator": {
+    "title": "RERA Rent Increase Calculator",
+    "subtitle": "Check whether your landlord's proposed rent increase is legal under Dubai Decree No. 43 of 2013.",
+    "form": {
+      "currentRent": "Current annual rent (AED)",
+      "currentRentHelp": "The rent you are currently paying per year",
+      "proposedRent": "Proposed new annual rent (AED)",
+      "proposedRentHelp": "The new rent your landlord is asking for",
+      "area": "Area",
+      "areaPlaceholder": "Select an area",
+      "unitType": "Unit type",
+      "unitTypePlaceholder": "Select unit type",
+      "bedrooms": "Bedrooms",
+      "bedroomsPlaceholder": "Select bedrooms",
+      "expiryDate": "Contract expiry date",
+      "noticeDate": "Date landlord gave notice",
+      "noticeDateHelp": "Leave blank if you have not received a notice yet",
+      "calculate": "Calculate my rent increase",
+      "unitTypes": {
+        "apartment": "Apartment",
+        "villa": "Villa",
+        "townhouse": "Townhouse"
+      },
+      "bedroomOptions": {
+        "studio": "Studio",
+        "1": "1 Bedroom",
+        "2": "2 Bedrooms",
+        "3": "3 Bedrooms",
+        "4": "4 Bedrooms",
+        "5": "5+ Bedrooms"
+      }
+    },
+    "result": {
+      "legal": "This increase is legal",
+      "illegal": "This increase exceeds the legal limit",
+      "noticeInvalid": "Notice period is too short — this increase is not enforceable yet",
+      "marketAverage": "Market average rent",
+      "maxIncreasePercent": "Maximum allowed increase",
+      "maxLegalRent": "Maximum legal new rent",
+      "allowedIncreaseAmount": "Maximum increase amount",
+      "proposedIncreaseAmount": "Proposed increase amount",
+      "proposedIncreasePercent": "Proposed increase percentage",
+      "noticePeriodDays": "Notice period given",
+      "noticePeriodRequired": "Notice period required",
+      "noticePeriodValid": "Notice period is valid",
+      "noticePeriodMissing": "No notice date provided — assuming notice will be served on time",
+      "belowMarketBy": "Your rent is {percent}% below market average",
+      "aboveOrAtMarket": "Your current rent is at or above the market average, so no increase is legally allowed",
+      "shareCard": {
+        "title": "My RERA Rent Check",
+        "cta": "Share this result",
+        "footer": "Calculated with RentSmart Dubai · rentsmartdubai.ae"
+      },
+      "disclaimer": "This is an informational estimate based on Dubai Decree No. 43 of 2013 and does not constitute legal advice. Always confirm with RERA or a licensed legal advisor."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "q1": "How is the maximum legal rent increase calculated in Dubai?",
+      "a1": "Under Decree No. 43 of 2013, the maximum increase depends on how far your current rent is below the RERA average rental index for similar properties in your area: 0% if within 10%, 5% if 10-20% below, 10% if 20-30% below, 15% if 30-40% below, and 20% if 40% or more below market.",
+      "q2": "How much notice must my landlord give before increasing rent?",
+      "a2": "Landlords must notify tenants in writing at least 90 days before the contract expiry date if they intend to increase the rent or change other terms, unless the contract specifies a different notice period.",
+      "q3": "What happens if my rent is already at or above the market average?",
+      "a3": "If your current rent is at or above the RERA average for comparable properties, your landlord cannot legally increase it at all.",
+      "q4": "Is this calculator legally binding?",
+      "a4": "No. RentSmart Dubai provides an informational estimate to help you understand your rights. For disputes, contact the Rental Dispute Settlement Centre (RDSC) or a licensed legal advisor."
+    },
+    "seo": {
+      "title": "RERA Rent Increase Calculator Dubai — Check If Your Rent Increase Is Legal",
+      "description": "Free calculator to check if your Dubai landlord's rent increase is legal under RERA Decree 43/2013. Instantly see the maximum legal rent and notice period rules."
+    }
+  },
+  "ejari": {
+    "title": "Ejari Assistant",
+    "subtitle": "Register your tenancy contract with a guided step-by-step wizard.",
+    "steps": {
+      "documents": "Gather documents",
+      "details": "Tenancy details",
+      "upload": "Upload documents",
+      "review": "Review & submit",
+      "done": "Complete"
+    },
+    "checklist": {
+      "title": "Required documents",
+      "passport": "Passport copy (tenant)",
+      "visa": "UAE residence visa copy",
+      "emiratesId": "Emirates ID copy",
+      "tenancyContract": "Signed tenancy contract",
+      "titleDeed": "Title deed or previous Ejari (landlord)",
+      "noc": "No Objection Certificate (if applicable)",
+      "din": "DEWA premises number"
+    },
+    "form": {
+      "propertyAddress": "Property address",
+      "landlordName": "Landlord name",
+      "tenantName": "Tenant name",
+      "rentAmount": "Annual rent (AED)",
+      "startDate": "Contract start date",
+      "endDate": "Contract end date"
+    },
+    "upload": {
+      "title": "Upload your documents",
+      "dragDrop": "Drag and drop files here, or click to browse",
+      "uploaded": "Uploaded",
+      "remove": "Remove"
+    },
+    "progress": "{completed} of {total} steps complete",
+    "reminder": {
+      "title": "Set a reminder",
+      "description": "We'll remind you before your Ejari registration deadline."
+    },
+    "status": {
+      "not_started": "Not started",
+      "in_progress": "In progress",
+      "submitted": "Submitted",
+      "completed": "Completed"
+    }
+  },
+  "cheques": {
+    "title": "Cheque Planner",
+    "subtitle": "Plan your rent payment schedule and track cheque due dates.",
+    "planTypes": {
+      "1": "1 cheque",
+      "2": "2 cheques",
+      "4": "4 cheques"
+    },
+    "form": {
+      "annualRent": "Annual rent (AED)",
+      "planType": "Number of cheques",
+      "firstDueDate": "First cheque due date",
+      "chequeNumber": "Cheque number",
+      "bankName": "Bank name",
+      "generate": "Generate payment plan"
+    },
+    "table": {
+      "cheque": "Cheque",
+      "amount": "Amount (AED)",
+      "dueDate": "Due date",
+      "status": "Status"
+    },
+    "status": {
+      "upcoming": "Upcoming",
+      "due_soon": "Due soon",
+      "paid": "Paid",
+      "overdue": "Overdue",
+      "bounced": "Bounced"
+    },
+    "calendar": {
+      "title": "Cashflow calendar",
+      "description": "See all your upcoming cheque due dates at a glance."
+    },
+    "reminder": {
+      "title": "Reminders",
+      "description": "Get notified 7 days before each cheque is due."
+    }
+  },
+  "maintenance": {
+    "title": "Maintenance Tracker",
+    "subtitle": "Log and track maintenance requests for your rental.",
+    "form": {
+      "title": "Issue title",
+      "description": "Description",
+      "category": "Category",
+      "priority": "Priority",
+      "photos": "Photos",
+      "submit": "Submit request"
+    },
+    "categories": {
+      "plumbing": "Plumbing",
+      "electrical": "Electrical",
+      "ac": "Air conditioning",
+      "appliance": "Appliance",
+      "structural": "Structural",
+      "pest": "Pest control",
+      "other": "Other"
+    },
+    "priority": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "urgent": "Urgent"
+    },
+    "status": {
+      "open": "Open",
+      "in_progress": "In progress",
+      "done": "Done"
+    },
+    "sla": {
+      "title": "SLA timer",
+      "withinSla": "Within SLA",
+      "atRisk": "At risk of breach",
+      "breached": "SLA breached",
+      "hoursRemaining": "{hours}h remaining",
+      "escalate": "Escalate"
+    },
+    "list": {
+      "empty": "No maintenance requests yet",
+      "newRequest": "New request"
+    }
+  },
+  "contract": {
+    "title": "AI Contract Review",
+    "subtitle": "Upload your tenancy contract for an instant AI-powered risk analysis.",
+    "upload": {
+      "title": "Upload contract",
+      "description": "PDF files only, up to 10MB",
+      "cta": "Analyze contract",
+      "analyzing": "Analyzing your contract…"
+    },
+    "report": {
+      "title": "Risk report",
+      "overallRisk": "Overall risk level",
+      "clauses": "Extracted clauses",
+      "risks": "Detected risks",
+      "recommendations": "Recommendations",
+      "riskLevels": {
+        "low": "Low risk",
+        "medium": "Medium risk",
+        "high": "High risk"
+      }
+    },
+    "disclaimer": "AI-generated analysis is informational only and does not constitute legal advice."
+  }
+}

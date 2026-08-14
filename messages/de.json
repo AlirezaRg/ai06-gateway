@@ -1,0 +1,307 @@
+{
+  "app": {
+    "name": "RentSmart Dubai",
+    "tagline": "Kennen Sie Ihre Rechte. Mieten Sie klüger in Dubai."
+  },
+  "nav": {
+    "home": "Startseite",
+    "calculator": "Mietrechner",
+    "ejari": "Ejari-Assistent",
+    "cheques": "Scheckplaner",
+    "maintenance": "Instandhaltung",
+    "contract": "Vertragsprüfung",
+    "signIn": "Anmelden",
+    "signOut": "Abmelden",
+    "dashboard": "Dashboard"
+  },
+  "common": {
+    "loading": "Wird geladen…",
+    "error": "Etwas ist schiefgelaufen",
+    "retry": "Erneut versuchen",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "next": "Weiter",
+    "back": "Zurück",
+    "submit": "Absenden",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "upload": "Hochladen",
+    "close": "Schließen",
+    "share": "Teilen",
+    "download": "Herunterladen",
+    "aed": "AED",
+    "days": "Tage",
+    "required": "Dieses Feld ist erforderlich",
+    "optional": "Optional",
+    "yes": "Ja",
+    "no": "Nein",
+    "viewAll": "Alle anzeigen",
+    "getStarted": "Loslegen",
+    "learnMore": "Mehr erfahren"
+  },
+  "landing": {
+    "hero": {
+      "badge": "Kostenlos · Keine Registrierung nötig",
+      "title": "Ihre Mietreise in Dubai, ganz einfach.",
+      "subtitle": "RentSmart Dubai hilft Mietern, RERA-Mieterhöhungen zu prüfen, Ejari zu registrieren, Scheckzahlungen zu planen, Instandhaltung zu verfolgen und Verträge per KI zu prüfen — alles an einem Ort.",
+      "cta": "Meine Mieterhöhung prüfen",
+      "ctaSecondary": "Tools entdecken"
+    },
+    "journey": {
+      "title": "Alles, was Sie brauchen — vom Einzug bis zur Verlängerung",
+      "subtitle": "Eine mieterorientierte Plattform für den gesamten Mietzyklus in Dubai."
+    },
+    "features": {
+      "rera": {
+        "title": "RERA-Mieterhöhungsrechner",
+        "description": "Prüfen Sie sofort, ob die vorgeschlagene Erhöhung Ihres Vermieters gemäß Dekret 43/2013 rechtmäßig ist, und sehen Sie die maximal zulässige Miete."
+      },
+      "ejari": {
+        "title": "Ejari-Assistent",
+        "description": "Ein geführter Schritt-für-Schritt-Assistent mit Dokumenten-Checkliste und Upload zur Registrierung Ihres Mietvertrags."
+      },
+      "cheques": {
+        "title": "Scheckplaner",
+        "description": "Planen Sie Zahlungspläne mit 1, 2 oder 4 Schecks und verpassen Sie nie wieder ein Fälligkeitsdatum."
+      },
+      "maintenance": {
+        "title": "Instandhaltungs-Tracker",
+        "description": "Erfassen Sie Probleme mit Fotos und verfolgen Sie sie von offen bis gelöst, mit SLA-Warnungen."
+      },
+      "contract": {
+        "title": "KI-Vertragsprüfung",
+        "description": "Laden Sie Ihren Mietvertrag hoch und erhalten Sie sofort einen KI-gestützten Risikobericht gemäß dem Mietrecht Dubais."
+      }
+    },
+    "trust": {
+      "title": "Für Mieter gebaut, auf dem Gesetz basierend",
+      "description": "Unsere Berechnungen folgen dem Dekret Nr. 43 von 2013 zur Festlegung von Mieterhöhungen für Immobilien in Dubai. RentSmart Dubai bietet informative Hinweise und stellt keine Rechtsberatung dar."
+    },
+    "footer": {
+      "rights": "Alle Rechte vorbehalten.",
+      "disclaimer": "RentSmart Dubai ist ein unabhängiges Tool und nicht mit RERA, dem Dubai Land Department oder Ejari verbunden. Bitte immer bei offiziellen Quellen überprüfen."
+    }
+  },
+  "calculator": {
+    "title": "RERA-Mieterhöhungsrechner",
+    "subtitle": "Prüfen Sie, ob die vorgeschlagene Mieterhöhung Ihres Vermieters gemäß Dekret Nr. 43 von 2013 rechtmäßig ist.",
+    "form": {
+      "currentRent": "Aktuelle Jahresmiete (AED)",
+      "currentRentHelp": "Die Miete, die Sie derzeit pro Jahr zahlen",
+      "proposedRent": "Vorgeschlagene neue Jahresmiete (AED)",
+      "proposedRentHelp": "Die neue Miete, die Ihr Vermieter verlangt",
+      "area": "Gebiet",
+      "areaPlaceholder": "Gebiet auswählen",
+      "unitType": "Einheitstyp",
+      "unitTypePlaceholder": "Einheitstyp auswählen",
+      "bedrooms": "Schlafzimmer",
+      "bedroomsPlaceholder": "Schlafzimmer auswählen",
+      "expiryDate": "Vertragsablaufdatum",
+      "noticeDate": "Datum der Kündigung durch den Vermieter",
+      "noticeDateHelp": "Leer lassen, wenn Sie noch keine Mitteilung erhalten haben",
+      "calculate": "Meine Mieterhöhung berechnen",
+      "unitTypes": {
+        "apartment": "Wohnung",
+        "villa": "Villa",
+        "townhouse": "Reihenhaus"
+      },
+      "bedroomOptions": {
+        "studio": "Studio",
+        "1": "1 Schlafzimmer",
+        "2": "2 Schlafzimmer",
+        "3": "3 Schlafzimmer",
+        "4": "4 Schlafzimmer",
+        "5": "5+ Schlafzimmer"
+      }
+    },
+    "result": {
+      "legal": "Diese Erhöhung ist rechtmäßig",
+      "illegal": "Diese Erhöhung überschreitet die gesetzliche Grenze",
+      "noticeInvalid": "Die Kündigungsfrist ist zu kurz — diese Erhöhung ist noch nicht durchsetzbar",
+      "marketAverage": "Durchschnittliche Marktmiete",
+      "maxIncreasePercent": "Maximal zulässige Erhöhung",
+      "maxLegalRent": "Maximale rechtmäßige neue Miete",
+      "allowedIncreaseAmount": "Maximaler Erhöhungsbetrag",
+      "proposedIncreaseAmount": "Vorgeschlagener Erhöhungsbetrag",
+      "proposedIncreasePercent": "Vorgeschlagener Erhöhungsprozentsatz",
+      "noticePeriodDays": "Gewährte Kündigungsfrist",
+      "noticePeriodRequired": "Erforderliche Kündigungsfrist",
+      "noticePeriodValid": "Kündigungsfrist ist gültig",
+      "noticePeriodMissing": "Kein Kündigungsdatum angegeben — es wird angenommen, dass die Mitteilung rechtzeitig erfolgt",
+      "belowMarketBy": "Ihre Miete liegt {percent}% unter dem Marktdurchschnitt",
+      "aboveOrAtMarket": "Ihre aktuelle Miete entspricht dem Marktdurchschnitt oder liegt darüber, daher ist gesetzlich keine Erhöhung zulässig",
+      "shareCard": {
+        "title": "Meine RERA-Mietprüfung",
+        "cta": "Ergebnis teilen",
+        "footer": "Berechnet mit RentSmart Dubai · rentsmartdubai.ae"
+      },
+      "disclaimer": "Dies ist eine informative Schätzung basierend auf Dekret Nr. 43 von 2013 und stellt keine Rechtsberatung dar. Bestätigen Sie dies immer bei RERA oder einem zugelassenen Rechtsberater."
+    },
+    "faq": {
+      "title": "Häufig gestellte Fragen",
+      "q1": "Wie wird die maximale gesetzliche Mieterhöhung in Dubai berechnet?",
+      "a1": "Gemäß Dekret Nr. 43 von 2013 hängt die maximale Erhöhung davon ab, wie weit Ihre aktuelle Miete unter dem durchschnittlichen RERA-Mietindex für vergleichbare Immobilien in Ihrem Gebiet liegt: 0% bei bis zu 10% Abstand, 5% bei 10-20%, 10% bei 20-30%, 15% bei 30-40% und 20% bei 40% oder mehr unter dem Markt.",
+      "q2": "Wie viel Vorlaufzeit muss mein Vermieter vor einer Mieterhöhung einhalten?",
+      "a2": "Vermieter müssen Mieter mindestens 90 Tage vor Vertragsablauf schriftlich informieren, wenn sie die Miete erhöhen oder andere Bedingungen ändern möchten, sofern der Vertrag keine andere Kündigungsfrist vorsieht.",
+      "q3": "Was passiert, wenn meine Miete bereits dem Marktdurchschnitt entspricht oder darüber liegt?",
+      "a3": "Wenn Ihre aktuelle Miete dem RERA-Durchschnitt für vergleichbare Immobilien entspricht oder darüber liegt, darf Ihr Vermieter sie rechtlich überhaupt nicht erhöhen.",
+      "q4": "Ist dieser Rechner rechtsverbindlich?",
+      "a4": "Nein. RentSmart Dubai bietet eine informative Schätzung, um Ihnen zu helfen, Ihre Rechte zu verstehen. Wenden Sie sich bei Streitigkeiten an das Rental Dispute Settlement Centre (RDSC) oder einen zugelassenen Rechtsberater."
+    },
+    "seo": {
+      "title": "RERA-Mieterhöhungsrechner Dubai — Prüfen Sie, ob Ihre Mieterhöhung rechtmäßig ist",
+      "description": "Kostenloser Rechner, um zu prüfen, ob die Mieterhöhung Ihres Dubai-Vermieters gemäß RERA-Dekret 43/2013 rechtmäßig ist. Sehen Sie sofort die maximale gesetzliche Miete und die Regeln zur Kündigungsfrist."
+    }
+  },
+  "ejari": {
+    "title": "Ejari-Assistent",
+    "subtitle": "Registrieren Sie Ihren Mietvertrag mit einem geführten Schritt-für-Schritt-Assistenten.",
+    "steps": {
+      "documents": "Dokumente sammeln",
+      "details": "Mietdetails",
+      "upload": "Dokumente hochladen",
+      "review": "Überprüfen & absenden",
+      "done": "Abgeschlossen"
+    },
+    "checklist": {
+      "title": "Erforderliche Dokumente",
+      "passport": "Reisepasskopie (Mieter)",
+      "visa": "Kopie der UAE-Aufenthaltsvisa",
+      "emiratesId": "Kopie der Emirates ID",
+      "tenancyContract": "Unterschriebener Mietvertrag",
+      "titleDeed": "Eigentumsurkunde oder vorheriges Ejari (Vermieter)",
+      "noc": "Unbedenklichkeitsbescheinigung (falls zutreffend)",
+      "din": "DEWA-Objektnummer"
+    },
+    "form": {
+      "propertyAddress": "Adresse der Immobilie",
+      "landlordName": "Name des Vermieters",
+      "tenantName": "Name des Mieters",
+      "rentAmount": "Jahresmiete (AED)",
+      "startDate": "Vertragsbeginn",
+      "endDate": "Vertragsende"
+    },
+    "upload": {
+      "title": "Laden Sie Ihre Dokumente hoch",
+      "dragDrop": "Dateien hierher ziehen oder klicken, um zu durchsuchen",
+      "uploaded": "Hochgeladen",
+      "remove": "Entfernen"
+    },
+    "progress": "{completed} von {total} Schritten abgeschlossen",
+    "reminder": {
+      "title": "Erinnerung einstellen",
+      "description": "Wir erinnern Sie vor Ihrer Ejari-Registrierungsfrist."
+    },
+    "status": {
+      "not_started": "Nicht begonnen",
+      "in_progress": "In Bearbeitung",
+      "submitted": "Eingereicht",
+      "completed": "Abgeschlossen"
+    }
+  },
+  "cheques": {
+    "title": "Scheckplaner",
+    "subtitle": "Planen Sie Ihren Mietzahlungsplan und verfolgen Sie Scheckfälligkeiten.",
+    "planTypes": {
+      "1": "1 Scheck",
+      "2": "2 Schecks",
+      "4": "4 Schecks"
+    },
+    "form": {
+      "annualRent": "Jahresmiete (AED)",
+      "planType": "Anzahl der Schecks",
+      "firstDueDate": "Fälligkeitsdatum des ersten Schecks",
+      "chequeNumber": "Schecknummer",
+      "bankName": "Bankname",
+      "generate": "Zahlungsplan erstellen"
+    },
+    "table": {
+      "cheque": "Scheck",
+      "amount": "Betrag (AED)",
+      "dueDate": "Fälligkeitsdatum",
+      "status": "Status"
+    },
+    "status": {
+      "upcoming": "Bevorstehend",
+      "due_soon": "Bald fällig",
+      "paid": "Bezahlt",
+      "overdue": "Überfällig",
+      "bounced": "Zurückgewiesen"
+    },
+    "calendar": {
+      "title": "Cashflow-Kalender",
+      "description": "Sehen Sie alle bevorstehenden Scheckfälligkeiten auf einen Blick."
+    },
+    "reminder": {
+      "title": "Erinnerungen",
+      "description": "Erhalten Sie 7 Tage vor Fälligkeit jedes Schecks eine Benachrichtigung."
+    }
+  },
+  "maintenance": {
+    "title": "Instandhaltungs-Tracker",
+    "subtitle": "Erfassen und verfolgen Sie Instandhaltungsanfragen für Ihre Mietwohnung.",
+    "form": {
+      "title": "Titel des Problems",
+      "description": "Beschreibung",
+      "category": "Kategorie",
+      "priority": "Priorität",
+      "photos": "Fotos",
+      "submit": "Anfrage absenden"
+    },
+    "categories": {
+      "plumbing": "Sanitär",
+      "electrical": "Elektrik",
+      "ac": "Klimaanlage",
+      "appliance": "Haushaltsgerät",
+      "structural": "Baulich",
+      "pest": "Schädlingsbekämpfung",
+      "other": "Sonstiges"
+    },
+    "priority": {
+      "low": "Niedrig",
+      "medium": "Mittel",
+      "high": "Hoch",
+      "urgent": "Dringend"
+    },
+    "status": {
+      "open": "Offen",
+      "in_progress": "In Bearbeitung",
+      "done": "Erledigt"
+    },
+    "sla": {
+      "title": "SLA-Timer",
+      "withinSla": "Innerhalb SLA",
+      "atRisk": "Verletzungsrisiko",
+      "breached": "SLA verletzt",
+      "hoursRemaining": "{hours} Std. verbleibend",
+      "escalate": "Eskalieren"
+    },
+    "list": {
+      "empty": "Noch keine Instandhaltungsanfragen",
+      "newRequest": "Neue Anfrage"
+    }
+  },
+  "contract": {
+    "title": "KI-Vertragsprüfung",
+    "subtitle": "Laden Sie Ihren Mietvertrag für eine sofortige KI-gestützte Risikoanalyse hoch.",
+    "upload": {
+      "title": "Vertrag hochladen",
+      "description": "Nur PDF-Dateien, bis zu 10 MB",
+      "cta": "Vertrag analysieren",
+      "analyzing": "Ihr Vertrag wird analysiert…"
+    },
+    "report": {
+      "title": "Risikobericht",
+      "overallRisk": "Gesamtrisikostufe",
+      "clauses": "Extrahierte Klauseln",
+      "risks": "Erkannte Risiken",
+      "recommendations": "Empfehlungen",
+      "riskLevels": {
+        "low": "Niedriges Risiko",
+        "medium": "Mittleres Risiko",
+        "high": "Hohes Risiko"
+      }
+    },
+    "disclaimer": "Die KI-generierte Analyse dient nur zur Information und stellt keine Rechtsberatung dar."
+  }
+}
