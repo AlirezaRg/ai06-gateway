@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RentSmart Dubai
 
-## Getting Started
+A tenant-first rental lifecycle web app for Dubai, UAE — RERA rent increase calculator, Ejari assistant, cheque planner, maintenance tracker, and AI contract review, in 6 languages (en, ar, fa, hi, ru, de) with full RTL support.
 
-First, run the development server:
+See [`PRD.md`](./PRD.md) for product scope and [`ARCHITECTURE.md`](./ARCHITECTURE.md) for technical decisions.
+
+## Tech stack
+
+Next.js 15 (App Router) · TypeScript (strict) · Tailwind CSS + shadcn/ui · Supabase (Postgres/Auth/Storage) · next-intl · Mapbox GL JS · Anthropic Claude API · TanStack Query · react-hook-form + Zod · Vitest
+
+## Getting started
 
 ```bash
+npm install
+cp .env.local.example .env.local   # fill in real values, see below
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) — you'll be redirected to `/en`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.local.example` to `.env.local` and fill in:
 
-## Learn More
+| Variable | Required for | Where to get it |
+|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Auth, Storage, all data-backed features | Supabase project settings → API |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only admin operations | Supabase project settings → API |
+| `NEXT_PUBLIC_MAPBOX_TOKEN` | Map displays | [account.mapbox.com](https://account.mapbox.com/access-tokens/) |
+| `ANTHROPIC_API_KEY` | AI Contract Review (`/contract-review`) | [console.anthropic.com](https://console.anthropic.com/settings/keys) |
 
-To learn more about Next.js, take a look at the following resources:
+The app builds and runs the RERA calculator, Ejari, and Cheque Planner features without any of these configured (Storage uploads fall back to local-only tracking); Contract Review requires `ANTHROPIC_API_KEY`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Database setup
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Run the SQL migrations in `supabase/migrations/` in order against your Supabase project (via the SQL editor or `supabase db push`):
 
-## Deploy on Vercel
+1. `0001_initial_schema.sql` — tables + RLS policies
+2. `0002_seed_area_prices.sql` — RERA market-average seed data for 10 Dubai areas
+3. `0003_storage_buckets.sql` — private Storage buckets for uploads
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run dev            # start dev server
+npm run build           # production build
+npm run start            # run production build
+npm run lint              # eslint
+npm run typecheck         # tsc --noEmit
+npm run test               # vitest run
+npm run test:coverage      # vitest run --coverage
+```
+
+## Deploying
+
+Deployable to Vercel with zero custom server code — set the environment variables above in the Vercel project settings and deploy.
