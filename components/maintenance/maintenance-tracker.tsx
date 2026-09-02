@@ -26,12 +26,12 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { useLocalStorage } from "@/hooks/use-local-storage";
 import {
   maintenanceRequestSchema,
   type MaintenanceRequestFormValues,
 } from "@/lib/schemas";
 import {
+  computeSlaDueAt,
   getSlaState,
   getSlaHoursRemaining,
   canTransition,
@@ -42,17 +42,9 @@ import {
   MAINTENANCE_PRIORITIES,
 } from "@/lib/constants";
 import { createClient } from "@/lib/supabase/client";
+import type { Database } from "@/lib/supabase/types";
 
-interface MaintenanceRequestItem {
-  id: string;
-  title: string;
-  description: string;
-  category: (typeof MAINTENANCE_CATEGORIES)[number];
-  priority: (typeof MAINTENANCE_PRIORITIES)[number];
-  status: MaintenanceStatus;
-  photoUrls: string[];
-  createdAt: string;
-}
+type MaintenanceRow = Database["public"]["Tables"]["maintenance_requests"]["Row"];
 
 const STATUS_ORDER: MaintenanceStatus[] = ["open", "in_progress", "done"];
 
@@ -70,10 +62,9 @@ export function MaintenanceTracker() {
   const t = useTranslations("maintenance");
   const tCommon = useTranslations("common");
 
-  const [requests, setRequests] = useLocalStorage<MaintenanceRequestItem[]>(
-    "rentsmart-maintenance-requests",
-    []
-  );
+  const [requests, setRequests] = useState<MaintenanceRow[]>([]);
+  const [userId, setUserId] = useState<string | null>(null);
+  const [loaded, setLoaded] = useState(false);
   const [open, setOpen] = useState(false);
   const [, forceTick] = useState(0);
 
@@ -81,6 +72,28 @@ export function MaintenanceTracker() {
   useEffect(() => {
     const id = setInterval(() => forceTick((n) => n + 1), 60_000);
     return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    async function load() {
+      const supabase = createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) {
+        setLoaded(true);
+        return;
+      }
+      setUserId(user.id);
+      const { data } = await supabase
+        .from("maintenance_requests")
+        .select("*")
+        .eq("tenant_id", user.id)
+        .order("created_at", { ascending: false });
+      setRequests(data ?? []);
+      setLoaded(true);
+    }
+    load();
   }, []);
 
   const {
@@ -99,55 +112,88 @@ export function MaintenanceTracker() {
   const priority = watch("priority");
 
   async function onSubmit(values: MaintenanceRequestFormValues) {
-    const newRequest: MaintenanceRequestItem = {
-      id: crypto.randomUUID(),
-      title: values.title,
-      description: values.description ?? "",
-      category: values.category,
-      priority: values.priority,
-      status: "open",
-      photoUrls: [],
-      createdAt: new Date().toISOString(),
-    };
-    setRequests((prev) => [newRequest, ...prev]);
+    if (!userId) {
+      toast.error(tCommon("error"));
+      return;
+    }
+    const supabase = createClient();
+    const createdAt = new Date();
+    const slaDueAt = computeSlaDueAt(createdAt, values.priority);
+
+    const { data, error } = await supabase
+      .from("maintenance_requests")
+      .insert({
+        tenant_id: userId,
+        title: values.title,
+        description: values.description || null,
+        category: values.category,
+        priority: values.priority,
+        status: "open",
+        photo_urls: [],
+        sla_due_at: slaDueAt.toISOString(),
+      })
+      .select()
+      .single();
+
+    if (error || !data) {
+      toast.error(error?.message ?? tCommon("error"));
+      return;
+    }
+
+    setRequests((prev) => [data, ...prev]);
     reset({ title: "", description: "", category: "other", priority: "medium" });
     setOpen(false);
     toast.success(t("list.newRequest"));
   }
 
-  function advanceStatus(id: string) {
+  async function advanceStatus(request: MaintenanceRow) {
+    const nextIndex = STATUS_ORDER.indexOf(request.status as MaintenanceStatus) + 1;
+    const next = STATUS_ORDER[nextIndex];
+    if (!next || !canTransition(request.status as MaintenanceStatus, next)) return;
+
+    const supabase = createClient();
+    const { error } = await supabase
+      .from("maintenance_requests")
+      .update({ status: next })
+      .eq("id", request.id);
+
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+
     setRequests((prev) =>
-      prev.map((r) => {
-        if (r.id !== id) return r;
-        const nextIndex = STATUS_ORDER.indexOf(r.status) + 1;
-        const next = STATUS_ORDER[nextIndex];
-        if (!next || !canTransition(r.status, next)) return r;
-        return { ...r, status: next };
-      })
+      prev.map((r) => (r.id === request.id ? { ...r, status: next } : r))
     );
   }
 
   async function handlePhotoUpload(id: string, file: File) {
+    const supabase = createClient();
     try {
-      const supabase = createClient();
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-      const path = `${user?.id ?? "anonymous"}/${id}-${Date.now()}-${file.name}`;
+      const path = `${userId ?? "anonymous"}/${id}-${Date.now()}-${file.name}`;
       const { error } = await supabase.storage
         .from("maintenance-photos")
         .upload(path, file, { upsert: true });
       if (error) throw error;
+
+      const current = requests.find((r) => r.id === id);
+      const nextPhotoUrls = [...(current?.photo_urls ?? []), path];
+
+      await supabase
+        .from("maintenance_requests")
+        .update({ photo_urls: nextPhotoUrls })
+        .eq("id", id);
+
       setRequests((prev) =>
-        prev.map((r) => (r.id === id ? { ...r, photoUrls: [...r.photoUrls, path] } : r))
+        prev.map((r) => (r.id === id ? { ...r, photo_urls: nextPhotoUrls } : r))
       );
     } catch {
-      setRequests((prev) =>
-        prev.map((r) =>
-          r.id === id ? { ...r, photoUrls: [...r.photoUrls, `local:${file.name}`] } : r
-        )
-      );
+      toast.error(tCommon("error"));
     }
+  }
+
+  if (!loaded) {
+    return <div className="h-64 animate-pulse rounded-xl bg-muted" />;
   }
 
   return (
@@ -221,14 +267,16 @@ export function MaintenanceTracker() {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
           {requests.map((request) => {
+            const priority = request.priority as (typeof MAINTENANCE_PRIORITIES)[number];
+            const status = request.status as MaintenanceStatus;
             const slaState = getSlaState({
-              createdAt: request.createdAt,
-              priority: request.priority,
-              status: request.status,
+              createdAt: request.created_at,
+              priority,
+              status,
             });
             const hoursRemaining = getSlaHoursRemaining({
-              createdAt: request.createdAt,
-              priority: request.priority,
+              createdAt: request.created_at,
+              priority,
             });
 
             return (
@@ -236,8 +284,8 @@ export function MaintenanceTracker() {
                 <CardContent className="space-y-3 pt-2">
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="font-semibold">{request.title}</h3>
-                    <Badge variant={PRIORITY_VARIANT[request.priority]}>
-                      {t(`priority.${request.priority}`)}
+                    <Badge variant={PRIORITY_VARIANT[priority]}>
+                      {t(`priority.${priority}`)}
                     </Badge>
                   </div>
                   {request.description && (
@@ -245,10 +293,10 @@ export function MaintenanceTracker() {
                   )}
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <Badge variant="outline">{t(`categories.${request.category}`)}</Badge>
-                    <Badge variant="secondary">{t(`status.${request.status}`)}</Badge>
+                    <Badge variant="secondary">{t(`status.${status}`)}</Badge>
                   </div>
 
-                  {request.status !== "done" && (
+                  {status !== "done" && (
                     <div
                       className={`flex items-center gap-2 rounded-md p-2 text-xs ${
                         slaState === "breached"
@@ -284,11 +332,11 @@ export function MaintenanceTracker() {
                         variant="outline"
                         onClick={(e) => (e.currentTarget.previousSibling as HTMLInputElement)?.click()}
                       >
-                        {t("form.photos")} ({request.photoUrls.length})
+                        {t("form.photos")} ({request.photo_urls.length})
                       </Button>
                     </label>
-                    {request.status !== "done" && (
-                      <Button size="sm" onClick={() => advanceStatus(request.id)}>
+                    {status !== "done" && (
+                      <Button size="sm" onClick={() => advanceStatus(request)}>
                         {tCommon("next")}
                       </Button>
                     )}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -12,7 +13,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { DocumentUploadItem } from "./document-upload-item";
-import { useLocalStorage } from "@/hooks/use-local-storage";
 import { ejariDetailsSchema, type EjariDetailsFormValues } from "@/lib/schemas";
 import {
   EJARI_REQUIRED_DOCUMENTS,
@@ -22,27 +22,63 @@ import {
   type EjariTaskDetails,
 } from "@/lib/ejari";
 import { createClient } from "@/lib/supabase/client";
+import type { Database } from "@/lib/supabase/types";
 
-interface EjariState {
-  details: EjariTaskDetails;
-  documents: EjariDocuments;
-  submitted: boolean;
-}
-
-const INITIAL_STATE: EjariState = {
-  details: {},
-  documents: {},
-  submitted: false,
-};
+type EjariTaskRow = Database["public"]["Tables"]["ejari_tasks"]["Row"];
 
 export function EjariWizard() {
   const t = useTranslations("ejari");
   const tCommon = useTranslations("common");
 
-  const [state, setState, hydrated] = useLocalStorage<EjariState>(
-    "rentsmart-ejari-task",
-    INITIAL_STATE
-  );
+  const [userId, setUserId] = useState<string | null>(null);
+  const [task, setTask] = useState<EjariTaskRow | null>(null);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    async function load() {
+      const supabase = createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) {
+        setHydrated(true);
+        return;
+      }
+      setUserId(user.id);
+
+      const { data: existing } = await supabase
+        .from("ejari_tasks")
+        .select("*")
+        .eq("tenant_id", user.id)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (existing) {
+        setTask(existing);
+      } else {
+        const { data: created } = await supabase
+          .from("ejari_tasks")
+          .insert({ tenant_id: user.id, status: "not_started", documents: {} })
+          .select()
+          .single();
+        setTask(created ?? null);
+      }
+      setHydrated(true);
+    }
+    load();
+  }, []);
+
+  const details: EjariTaskDetails = {
+    propertyAddress: task?.property_address ?? undefined,
+    landlordName: task?.landlord_name ?? undefined,
+    tenantName: task?.tenant_name ?? undefined,
+    rentAmount: task?.rent_amount ?? undefined,
+    startDate: task?.start_date ?? undefined,
+    endDate: task?.end_date ?? undefined,
+  };
+  const documents = (task?.documents ?? {}) as EjariDocuments;
+  const submitted = task?.status === "submitted" || task?.status === "completed";
 
   const {
     register,
@@ -50,54 +86,92 @@ export function EjariWizard() {
     formState: { errors },
   } = useForm<EjariDetailsFormValues>({
     resolver: zodResolver(ejariDetailsSchema),
-    values: state.details as EjariDetailsFormValues,
+    values: details as EjariDetailsFormValues,
   });
 
-  const progress = getEjariProgress(state);
+  const progress = getEjariProgress({ details, documents, submitted });
 
-  function saveDetails(values: EjariDetailsFormValues) {
-    setState((prev) => ({ ...prev, details: values }));
+  async function saveDetails(values: EjariDetailsFormValues) {
+    if (!task) return;
+    const supabase = createClient();
+    const { data: updated, error } = await supabase
+      .from("ejari_tasks")
+      .update({
+        property_address: values.propertyAddress,
+        landlord_name: values.landlordName,
+        tenant_name: values.tenantName,
+        rent_amount: values.rentAmount,
+        start_date: values.startDate,
+        end_date: values.endDate,
+        status: task.status === "not_started" ? "in_progress" : task.status,
+      })
+      .eq("id", task.id)
+      .select()
+      .single();
+
+    if (error || !updated) {
+      toast.error(error?.message ?? tCommon("error"));
+      return;
+    }
+    setTask(updated);
     toast.success(tCommon("save"));
   }
 
   async function handleUpload(key: EjariDocumentKey, file: File) {
+    if (!task) return;
+    const supabase = createClient();
     try {
-      const supabase = createClient();
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-      const path = `${user?.id ?? "anonymous"}/${key}-${Date.now()}-${file.name}`;
+      const path = `${userId ?? "anonymous"}/${key}-${Date.now()}-${file.name}`;
       const { error } = await supabase.storage
         .from("ejari-documents")
         .upload(path, file, { upsert: true });
-
       if (error) throw error;
 
-      setState((prev) => ({
-        ...prev,
-        documents: { ...prev.documents, [key]: path },
-      }));
+      const nextDocuments = { ...documents, [key]: path };
+      const { data: updated } = await supabase
+        .from("ejari_tasks")
+        .update({
+          documents: nextDocuments,
+          status: task.status === "not_started" ? "in_progress" : task.status,
+        })
+        .eq("id", task.id)
+        .select()
+        .single();
+      if (updated) setTask(updated);
       toast.success(tCommon("upload"));
     } catch {
-      // Fall back to local-only tracking (e.g. Supabase not configured yet).
-      setState((prev) => ({
-        ...prev,
-        documents: { ...prev.documents, [key]: `local:${file.name}` },
-      }));
-      toast.success(tCommon("upload"));
+      toast.error(tCommon("error"));
     }
   }
 
-  function handleRemove(key: EjariDocumentKey) {
-    setState((prev) => {
-      const documents = { ...prev.documents };
-      delete documents[key];
-      return { ...prev, documents };
-    });
+  async function handleRemove(key: EjariDocumentKey) {
+    if (!task) return;
+    const supabase = createClient();
+    const nextDocuments = { ...documents };
+    delete nextDocuments[key];
+    const { data: updated } = await supabase
+      .from("ejari_tasks")
+      .update({ documents: nextDocuments })
+      .eq("id", task.id)
+      .select()
+      .single();
+    if (updated) setTask(updated);
   }
 
-  function handleSubmitTask() {
-    setState((prev) => ({ ...prev, submitted: true }));
+  async function handleSubmitTask() {
+    if (!task) return;
+    const supabase = createClient();
+    const { data: updated, error } = await supabase
+      .from("ejari_tasks")
+      .update({ status: "submitted" })
+      .eq("id", task.id)
+      .select()
+      .single();
+    if (error || !updated) {
+      toast.error(error?.message ?? tCommon("error"));
+      return;
+    }
+    setTask(updated);
     toast.success(t("status.submitted"));
   }
 
@@ -126,7 +200,7 @@ export function EjariWizard() {
               <DocumentUploadItem
                 key={key}
                 docKey={key}
-                uploaded={Boolean(state.documents[key])}
+                uploaded={Boolean(documents[key])}
                 onUpload={handleUpload}
                 onRemove={handleRemove}
               />
@@ -177,12 +251,12 @@ export function EjariWizard() {
           <h2 className="font-semibold">{t("steps.review")}</h2>
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant={progress.completedSteps >= 5 ? "default" : "secondary"}>
-              {t(`status.${state.submitted ? "submitted" : "not_started"}`)}
+              {t(`status.${submitted ? "submitted" : "not_started"}`)}
             </Badge>
           </div>
           <Button
             onClick={handleSubmitTask}
-            disabled={progress.currentStep !== "review" && !state.submitted}
+            disabled={progress.currentStep !== "review" && !submitted}
             className="gap-2"
           >
             <CheckCircle2 className="size-4" aria-hidden="true" />
