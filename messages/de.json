@@ -12,7 +12,10 @@
     "contract": "Vertragsprüfung",
     "signIn": "Anmelden",
     "signOut": "Abmelden",
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+    "signUp": "Registrieren",
+    "account": "Konto",
+    "properties": "Immobilien"
   },
   "common": {
     "loading": "Wird geladen…",
@@ -235,6 +238,10 @@
     "reminder": {
       "title": "Erinnerungen",
       "description": "Erhalten Sie 7 Tage vor Fälligkeit jedes Schecks eine Benachrichtigung."
+    },
+    "saved": {
+      "title": "Ihre gespeicherten Schecks",
+      "markPaid": "Als bezahlt markieren"
     }
   },
   "maintenance": {
@@ -303,5 +310,82 @@
       }
     },
     "disclaimer": "Die KI-generierte Analyse dient nur zur Information und stellt keine Rechtsberatung dar."
+  },
+  "auth": {
+    "signIn": "Anmelden",
+    "signUp": "Registrieren",
+    "loginSubtitle": "Willkommen zurück. Melden Sie sich an, um Ihr Mietverhältnis zu verwalten.",
+    "signupSubtitle": "Erstellen Sie ein Konto, um loszulegen.",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "fullName": "Vollständiger Name",
+    "signingIn": "Anmelden…",
+    "signingUp": "Konto wird erstellt…",
+    "continueWithGoogle": "Mit Google fortfahren",
+    "noAccount": "Noch kein Konto?",
+    "haveAccount": "Bereits ein Konto?",
+    "confirmEmailNotice": "Bestätigen Sie Ihr Konto per E-Mail und melden Sie sich dann an.",
+    "role": {
+      "label": "Ich bin",
+      "tenant": "Mieter",
+      "landlord": "Vermieter"
+    }
+  },
+  "theme": {
+    "toggle": "Design wechseln",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "system": "System"
+  },
+  "notifications": {
+    "title": "Benachrichtigungen",
+    "empty": "Alles erledigt.",
+    "markAllRead": "Alle als gelesen markieren"
+  },
+  "account": {
+    "title": "Konto",
+    "subtitle": "Verwalten Sie Ihre Profildetails.",
+    "fullName": "Vollständiger Name",
+    "phone": "Telefon",
+    "preferredLocale": "Bevorzugte Sprache",
+    "role": "Rolle",
+    "save": "Änderungen speichern",
+    "saved": "Profil aktualisiert."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Ihre Miete auf einen Blick.",
+    "activeTenancy": "Aktives Mietverhältnis",
+    "noTenancy": "Noch kein Mietverhältnis erfasst.",
+    "annualRent": "Jahresmiete",
+    "landlord": "Vermieter",
+    "period": "Mietzeitraum",
+    "upcomingCheques": "Anstehende Schecks",
+    "noCheques": "Keine anstehenden Schecks.",
+    "viewCheques": "Scheckplaner öffnen",
+    "maintenance": "Offene Wartungsanfragen",
+    "viewMaintenance": "Wartungs-Tracker öffnen",
+    "ejari": "Ejari-Fortschritt",
+    "viewEjari": "Ejari-Assistent öffnen",
+    "calculatorShortcut": "Neue Mieterhöhung prüfen",
+    "openCalculator": "RERA-Rechner öffnen",
+    "welcome": "Willkommen zurück{name}"
+  },
+  "landlord": {
+    "title": "Immobilien",
+    "subtitle": "Verwalten Sie Ihre Immobilien.",
+    "addProperty": "Immobilie hinzufügen",
+    "address": "Adresse",
+    "area": "Gebiet",
+    "unitType": "Einheitstyp",
+    "bedrooms": "Schlafzimmer",
+    "size": "Größe (sqft)",
+    "empty": "Noch keine Immobilien. Fügen Sie Ihre erste hinzu.",
+    "tenancies": "Mietverhältnisse",
+    "noTenancies": "Noch keine verknüpften Mietverhältnisse.",
+    "maintenanceRequests": "Wartungsanfragen",
+    "noMaintenance": "Noch keine Wartungsanfragen.",
+    "tenant": "Mieter",
+    "rent": "Miete"
   }
 }

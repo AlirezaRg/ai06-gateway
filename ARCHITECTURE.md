@@ -89,6 +89,50 @@ Every tenant-owned table uses the same RLS pattern:
 select/insert/update/delete. `area_prices` is public-read since it's
 non-sensitive reference data used by the anonymous calculator.
 
+Migration `0004_role_and_notifications.sql` adds:
+- `profiles.role` (`tenant` | `landlord`), settable at signup or in
+  Account settings, plus additive landlord read-only RLS policies on
+  `tenancies`/`maintenance_requests` scoped to properties they own.
+- `notifications` — owner-only (`auth.uid() = user_id`) in-app
+  notifications for cheques due soon/overdue and maintenance requests
+  approaching/past their SLA.
+
+## Auth
+
+Real Supabase Auth (email+password, optional Google OAuth) via
+`@supabase/ssr`. `middleware.ts` composes next-intl's locale middleware
+with a Supabase session refresh + route guard: unauthenticated requests
+to `/ejari`, `/cheques`, `/maintenance`, `/dashboard`, `/account`, or
+`/landlord/*` are redirected to `/auth/login?next=...`. `lib/actions/auth.ts`
+holds the server actions (`loginAction`, `signupAction`, `logoutAction`,
+`signInWithGoogleAction`); `app/auth/callback/route.ts` completes the
+OAuth code exchange. Profile rows are created by the existing
+`handle_new_user` trigger (now also reading `role` out of signup
+metadata) — the app never inserts into `profiles` directly on signup.
+
+## In-app notifications — design choice
+
+The task allowed either a stored table populated by `pg_cron`/a trigger,
+or reminders computed live/derived in the UI. This app uses a **stored
+`notifications` table, populated by an idempotent Postgres function**
+(`refresh_notifications_for_user`, in migration 0004) rather than
+`pg_cron`, for two reasons:
+1. `pg_cron` scheduling reliability/availability varies by Supabase plan
+   and cannot be verified from this sandbox (no direct DB access —
+   migrations are applied by the user via the SQL Editor). A function
+   invoked from the app is guaranteed to run.
+2. Calling the function is cheap and idempotent (`not exists (... where
+   related_id = ... and type = ...)` guards), so it's invoked on every
+   notifications-bell load (client-side, via `supabase.rpc(...)`) — this
+   keeps reminders fresh without depending on a scheduled job, while
+   still being a real persisted table (so "read" state survives across
+   sessions/devices, unlike a purely derived-at-render list).
+
+The due-soon/overdue thresholds are duplicated as pure, unit-tested
+TypeScript in `lib/notifications.ts` (mirroring the SQL) so the logic is
+independently testable; the SQL function is the source of truth for what
+actually gets stored.
+
 ## Storage
 
 Three private Supabase Storage buckets, each scoped by a

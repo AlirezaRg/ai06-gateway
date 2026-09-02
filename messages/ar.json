@@ -12,7 +12,10 @@
     "contract": "مراجعة العقد",
     "signIn": "تسجيل الدخول",
     "signOut": "تسجيل الخروج",
-    "dashboard": "لوحة التحكم"
+    "dashboard": "لوحة التحكم",
+    "signUp": "إنشاء حساب",
+    "account": "الحساب",
+    "properties": "العقارات"
   },
   "common": {
     "loading": "جارٍ التحميل…",
@@ -235,6 +238,10 @@
     "reminder": {
       "title": "التذكيرات",
       "description": "احصل على إشعار قبل 7 أيام من استحقاق كل شيك."
+    },
+    "saved": {
+      "title": "الشيكات المحفوظة",
+      "markPaid": "تعليم كمدفوع"
     }
   },
   "maintenance": {
@@ -303,5 +310,82 @@
       }
     },
     "disclaimer": "التحليل الناتج عن الذكاء الاصطناعي معلوماتي فقط ولا يُعد استشارة قانونية."
+  },
+  "auth": {
+    "signIn": "تسجيل الدخول",
+    "signUp": "إنشاء حساب",
+    "loginSubtitle": "مرحبًا بعودتك. سجّل الدخول لإدارة إيجارك.",
+    "signupSubtitle": "أنشئ حسابًا للبدء.",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "fullName": "الاسم الكامل",
+    "signingIn": "جارٍ تسجيل الدخول…",
+    "signingUp": "جارٍ إنشاء الحساب…",
+    "continueWithGoogle": "المتابعة باستخدام Google",
+    "noAccount": "ليس لديك حساب؟",
+    "haveAccount": "لديك حساب بالفعل؟",
+    "confirmEmailNotice": "تحقق من بريدك الإلكتروني لتأكيد حسابك ثم سجّل الدخول.",
+    "role": {
+      "label": "أنا",
+      "tenant": "مستأجر",
+      "landlord": "مالك"
+    }
+  },
+  "theme": {
+    "toggle": "تبديل المظهر",
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "النظام"
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "empty": "لا توجد إشعارات جديدة.",
+    "markAllRead": "تعليم الكل كمقروء"
+  },
+  "account": {
+    "title": "الحساب",
+    "subtitle": "إدارة بيانات ملفك الشخصي.",
+    "fullName": "الاسم الكامل",
+    "phone": "رقم الهاتف",
+    "preferredLocale": "اللغة المفضلة",
+    "role": "الدور",
+    "save": "حفظ التغييرات",
+    "saved": "تم تحديث الملف الشخصي."
+  },
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "subtitle": "إيجارك في لمحة.",
+    "activeTenancy": "عقد الإيجار النشط",
+    "noTenancy": "لا يوجد عقد إيجار مسجل بعد.",
+    "annualRent": "الإيجار السنوي",
+    "landlord": "المالك",
+    "period": "مدة العقد",
+    "upcomingCheques": "الشيكات القادمة",
+    "noCheques": "لا توجد شيكات قادمة.",
+    "viewCheques": "فتح مخطط الشيكات",
+    "maintenance": "طلبات الصيانة المفتوحة",
+    "viewMaintenance": "فتح متتبع الصيانة",
+    "ejari": "تقدم Ejari",
+    "viewEjari": "فتح مساعد Ejari",
+    "calculatorShortcut": "تحقق من زيادة إيجار جديدة",
+    "openCalculator": "فتح حاسبة RERA",
+    "welcome": "مرحبًا بعودتك{name}"
+  },
+  "landlord": {
+    "title": "العقارات",
+    "subtitle": "إدارة العقارات التي تملكها.",
+    "addProperty": "إضافة عقار",
+    "address": "العنوان",
+    "area": "المنطقة",
+    "unitType": "نوع الوحدة",
+    "bedrooms": "غرف النوم",
+    "size": "المساحة (قدم مربع)",
+    "empty": "لا توجد عقارات بعد. أضف أول عقار لك.",
+    "tenancies": "عقود الإيجار",
+    "noTenancies": "لا توجد عقود إيجار مرتبطة بعد.",
+    "maintenanceRequests": "طلبات الصيانة",
+    "noMaintenance": "لا توجد طلبات صيانة بعد.",
+    "tenant": "المستأجر",
+    "rent": "الإيجار"
   }
 }

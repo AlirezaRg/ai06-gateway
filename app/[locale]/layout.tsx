@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, isRtl, type Locale } from "@/i18n/routing";
 import { QueryProvider } from "@/components/providers/query-provider";
+import { ThemeProvider } from "@/components/providers/theme-provider";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Toaster } from "@/components/ui/sonner";
@@ -70,12 +71,14 @@ export default async function LocaleLayout({
         className={`${inter.variable} ${ibmPlexArabic.variable} antialiased min-h-screen flex flex-col`}
       >
         <NextIntlClientProvider>
-          <QueryProvider>
-            <SiteHeader />
-            <main className="flex-1">{children}</main>
-            <SiteFooter />
-            <Toaster />
-          </QueryProvider>
+          <ThemeProvider>
+            <QueryProvider>
+              <SiteHeader locale={locale} />
+              <main className="flex-1">{children}</main>
+              <SiteFooter />
+              <Toaster />
+            </QueryProvider>
+          </ThemeProvider>
         </NextIntlClientProvider>
       </body>
     </html>

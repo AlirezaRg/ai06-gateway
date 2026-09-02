@@ -12,7 +12,10 @@
     "contract": "بررسی قرارداد",
     "signIn": "ورود",
     "signOut": "خروج",
-    "dashboard": "داشبورد"
+    "dashboard": "داشبورد",
+    "signUp": "ثبت‌نام",
+    "account": "حساب کاربری",
+    "properties": "املاک"
   },
   "common": {
     "loading": "در حال بارگذاری…",
@@ -235,6 +238,10 @@
     "reminder": {
       "title": "یادآوری‌ها",
       "description": "۷ روز پیش از سررسید هر چک به شما اطلاع داده می‌شود."
+    },
+    "saved": {
+      "title": "چک‌های ذخیره‌شده شما",
+      "markPaid": "علامت‌گذاری پرداخت‌شده"
     }
   },
   "maintenance": {
@@ -303,5 +310,82 @@
       }
     },
     "disclaimer": "تحلیل تولیدشده توسط هوش مصنوعی صرفاً جنبه اطلاعاتی دارد و به‌منزله مشاوره حقوقی نیست."
+  },
+  "auth": {
+    "signIn": "ورود",
+    "signUp": "ثبت‌نام",
+    "loginSubtitle": "خوش آمدید. برای مدیریت اجاره خود وارد شوید.",
+    "signupSubtitle": "برای شروع یک حساب کاربری بسازید.",
+    "email": "ایمیل",
+    "password": "رمز عبور",
+    "fullName": "نام کامل",
+    "signingIn": "در حال ورود…",
+    "signingUp": "در حال ایجاد حساب…",
+    "continueWithGoogle": "ادامه با Google",
+    "noAccount": "حساب کاربری ندارید؟",
+    "haveAccount": "قبلاً حساب دارید؟",
+    "confirmEmailNotice": "ایمیل خود را برای تأیید حساب بررسی کنید سپس وارد شوید.",
+    "role": {
+      "label": "من هستم",
+      "tenant": "مستأجر",
+      "landlord": "موجر"
+    }
+  },
+  "theme": {
+    "toggle": "تغییر پوسته",
+    "light": "روشن",
+    "dark": "تیره",
+    "system": "سیستم"
+  },
+  "notifications": {
+    "title": "اعلان‌ها",
+    "empty": "همه چیز به‌روز است.",
+    "markAllRead": "علامت‌گذاری همه به‌عنوان خوانده‌شده"
+  },
+  "account": {
+    "title": "حساب کاربری",
+    "subtitle": "جزئیات نمایه خود را مدیریت کنید.",
+    "fullName": "نام کامل",
+    "phone": "تلفن",
+    "preferredLocale": "زبان ترجیحی",
+    "role": "نقش",
+    "save": "ذخیره تغییرات",
+    "saved": "نمایه به‌روزرسانی شد."
+  },
+  "dashboard": {
+    "title": "داشبورد",
+    "subtitle": "اجاره شما در یک نگاه.",
+    "activeTenancy": "اجاره فعال",
+    "noTenancy": "هنوز اجاره‌ای ثبت نشده است.",
+    "annualRent": "اجاره سالانه",
+    "landlord": "موجر",
+    "period": "دوره اجاره",
+    "upcomingCheques": "چک‌های پیش‌رو",
+    "noCheques": "چک پیش‌رویی وجود ندارد.",
+    "viewCheques": "باز کردن برنامه‌ریز چک",
+    "maintenance": "درخواست‌های تعمیر باز",
+    "viewMaintenance": "باز کردن پیگیر تعمیرات",
+    "ejari": "پیشرفت Ejari",
+    "viewEjari": "باز کردن دستیار Ejari",
+    "calculatorShortcut": "بررسی افزایش اجاره جدید",
+    "openCalculator": "باز کردن محاسبه‌گر RERA",
+    "welcome": "خوش آمدید{name}"
+  },
+  "landlord": {
+    "title": "املاک",
+    "subtitle": "املاکی که مالک آن‌ها هستید مدیریت کنید.",
+    "addProperty": "افزودن ملک",
+    "address": "آدرس",
+    "area": "منطقه",
+    "unitType": "نوع واحد",
+    "bedrooms": "اتاق خواب",
+    "size": "متراژ (فوت مربع)",
+    "empty": "هنوز ملکی وجود ندارد. اولین ملک خود را اضافه کنید.",
+    "tenancies": "اجاره‌ها",
+    "noTenancies": "هنوز اجاره‌ای پیوند نخورده است.",
+    "maintenanceRequests": "درخواست‌های تعمیر",
+    "noMaintenance": "هنوز درخواست تعمیری وجود ندارد.",
+    "tenant": "مستأجر",
+    "rent": "اجاره"
   }
 }

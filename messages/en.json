@@ -12,7 +12,10 @@
     "contract": "Contract Review",
     "signIn": "Sign in",
     "signOut": "Sign out",
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+    "signUp": "Sign up",
+    "account": "Account",
+    "properties": "Properties"
   },
   "common": {
     "loading": "Loading…",
@@ -235,6 +238,10 @@
     "reminder": {
       "title": "Reminders",
       "description": "Get notified 7 days before each cheque is due."
+    },
+    "saved": {
+      "title": "Your saved cheques",
+      "markPaid": "Mark paid"
     }
   },
   "maintenance": {
@@ -303,5 +310,82 @@
       }
     },
     "disclaimer": "AI-generated analysis is informational only and does not constitute legal advice."
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "loginSubtitle": "Welcome back. Sign in to manage your tenancy.",
+    "signupSubtitle": "Create an account to get started.",
+    "email": "Email",
+    "password": "Password",
+    "fullName": "Full name",
+    "signingIn": "Signing in…",
+    "signingUp": "Creating account…",
+    "continueWithGoogle": "Continue with Google",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "confirmEmailNotice": "Check your email to confirm your account, then sign in.",
+    "role": {
+      "label": "I am a",
+      "tenant": "Tenant",
+      "landlord": "Landlord"
+    }
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "You're all caught up.",
+    "markAllRead": "Mark all read"
+  },
+  "account": {
+    "title": "Account",
+    "subtitle": "Manage your profile details.",
+    "fullName": "Full name",
+    "phone": "Phone",
+    "preferredLocale": "Preferred language",
+    "role": "Role",
+    "save": "Save changes",
+    "saved": "Profile updated."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Your rental at a glance.",
+    "activeTenancy": "Active tenancy",
+    "noTenancy": "No tenancy on file yet.",
+    "annualRent": "Annual rent",
+    "landlord": "Landlord",
+    "period": "Lease period",
+    "upcomingCheques": "Upcoming cheques",
+    "noCheques": "No upcoming cheques.",
+    "viewCheques": "Open Cheque Planner",
+    "maintenance": "Open maintenance requests",
+    "viewMaintenance": "Open Maintenance Tracker",
+    "ejari": "Ejari progress",
+    "viewEjari": "Open Ejari Assistant",
+    "calculatorShortcut": "Check a new rent increase",
+    "openCalculator": "Open RERA Calculator",
+    "welcome": "Welcome back{name}"
+  },
+  "landlord": {
+    "title": "Properties",
+    "subtitle": "Manage the properties you own.",
+    "addProperty": "Add property",
+    "address": "Address",
+    "area": "Area",
+    "unitType": "Unit type",
+    "bedrooms": "Bedrooms",
+    "size": "Size (sqft)",
+    "empty": "No properties yet. Add your first one.",
+    "tenancies": "Tenancies",
+    "noTenancies": "No tenancies linked yet.",
+    "maintenanceRequests": "Maintenance requests",
+    "noMaintenance": "No maintenance requests yet.",
+    "tenant": "Tenant",
+    "rent": "Rent"
   }
 }

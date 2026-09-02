@@ -30,6 +30,14 @@ export type MaintenanceStatus = "open" | "in_progress" | "done";
 export type ContractReviewRiskLevel = "low" | "medium" | "high";
 export type ContractReviewStatus = "pending" | "processing" | "completed" | "failed";
 
+export type ProfileRole = "tenant" | "landlord";
+
+export type NotificationType =
+  | "cheque_due_soon"
+  | "cheque_overdue"
+  | "maintenance_at_risk"
+  | "maintenance_breached";
+
 export interface Database {
   public: {
     Tables: {
@@ -40,6 +48,7 @@ export interface Database {
           email: string | null;
           phone: string | null;
           preferred_locale: string;
+          role: ProfileRole;
           created_at: string;
           updated_at: string;
         };
@@ -47,6 +56,7 @@ export interface Database {
           id: string;
         };
         Update: Partial<Database["public"]["Tables"]["profiles"]["Row"]>;
+        Relationships: [];
       };
       properties: {
         Row: {
@@ -67,6 +77,7 @@ export interface Database {
           bedrooms: Bedrooms;
         };
         Update: Partial<Database["public"]["Tables"]["properties"]["Row"]>;
+        Relationships: [];
       };
       tenancies: {
         Row: {
@@ -87,6 +98,7 @@ export interface Database {
           end_date: string;
         };
         Update: Partial<Database["public"]["Tables"]["tenancies"]["Row"]>;
+        Relationships: [];
       };
       cheques: {
         Row: {
@@ -108,6 +120,7 @@ export interface Database {
           due_date: string;
         };
         Update: Partial<Database["public"]["Tables"]["cheques"]["Row"]>;
+        Relationships: [];
       };
       maintenance_requests: {
         Row: {
@@ -135,6 +148,7 @@ export interface Database {
         Update: Partial<
           Database["public"]["Tables"]["maintenance_requests"]["Row"]
         >;
+        Relationships: [];
       };
       ejari_tasks: {
         Row: {
@@ -156,6 +170,7 @@ export interface Database {
           tenant_id: string;
         };
         Update: Partial<Database["public"]["Tables"]["ejari_tasks"]["Row"]>;
+        Relationships: [];
       };
       contract_reviews: {
         Row: {
@@ -176,6 +191,26 @@ export interface Database {
           file_url: string;
         };
         Update: Partial<Database["public"]["Tables"]["contract_reviews"]["Row"]>;
+        Relationships: [];
+      };
+      notifications: {
+        Row: {
+          id: string;
+          user_id: string;
+          type: NotificationType;
+          title: string;
+          body: string | null;
+          read: boolean;
+          related_id: string | null;
+          created_at: string;
+        };
+        Insert: Partial<Database["public"]["Tables"]["notifications"]["Row"]> & {
+          user_id: string;
+          type: NotificationType;
+          title: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["notifications"]["Row"]>;
+        Relationships: [];
       };
       area_prices: {
         Row: {
@@ -193,6 +228,14 @@ export interface Database {
           average_annual_rent: number;
         };
         Update: Partial<Database["public"]["Tables"]["area_prices"]["Row"]>;
+        Relationships: [];
+      };
+    };
+    Views: Record<string, never>;
+    Functions: {
+      refresh_notifications_for_user: {
+        Args: { p_user_id: string };
+        Returns: void;
       };
     };
   };

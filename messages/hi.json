@@ -12,7 +12,10 @@
     "contract": "अनुबंध समीक्षा",
     "signIn": "साइन इन करें",
     "signOut": "साइन आउट करें",
-    "dashboard": "डैशबोर्ड"
+    "dashboard": "डैशबोर्ड",
+    "signUp": "साइन अप करें",
+    "account": "खाता",
+    "properties": "संपत्तियाँ"
   },
   "common": {
     "loading": "लोड हो रहा है…",
@@ -235,6 +238,10 @@
     "reminder": {
       "title": "रिमाइंडर",
       "description": "हर चेक की देय तिथि से 7 दिन पहले सूचना पाएं।"
+    },
+    "saved": {
+      "title": "आपके सहेजे गए चेक",
+      "markPaid": "भुगतान के रूप में चिह्नित करें"
     }
   },
   "maintenance": {
@@ -303,5 +310,82 @@
       }
     },
     "disclaimer": "AI-जनित विश्लेषण केवल सूचनात्मक है और यह कानूनी सलाह नहीं है।"
+  },
+  "auth": {
+    "signIn": "साइन इन करें",
+    "signUp": "साइन अप करें",
+    "loginSubtitle": "वापसी पर स्वागत है। अपनी टेनेंसी प्रबंधित करने के लिए साइन इन करें।",
+    "signupSubtitle": "शुरू करने के लिए एक खाता बनाएं।",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "fullName": "पूरा नाम",
+    "signingIn": "साइन इन हो रहा है…",
+    "signingUp": "खाता बनाया जा रहा है…",
+    "continueWithGoogle": "Google के साथ जारी रखें",
+    "noAccount": "खाता नहीं है?",
+    "haveAccount": "पहले से खाता है?",
+    "confirmEmailNotice": "अपने खाते की पुष्टि के लिए अपना ईमेल जांचें, फिर साइन इन करें।",
+    "role": {
+      "label": "मैं हूँ",
+      "tenant": "किरायेदार",
+      "landlord": "मकान मालिक"
+    }
+  },
+  "theme": {
+    "toggle": "थीम बदलें",
+    "light": "लाइट",
+    "dark": "डार्क",
+    "system": "सिस्टम"
+  },
+  "notifications": {
+    "title": "सूचनाएं",
+    "empty": "आप पूरी तरह अपडेट हैं।",
+    "markAllRead": "सभी को पढ़ा हुआ चिह्नित करें"
+  },
+  "account": {
+    "title": "खाता",
+    "subtitle": "अपनी प्रोफ़ाइल विवरण प्रबंधित करें।",
+    "fullName": "पूरा नाम",
+    "phone": "फ़ोन",
+    "preferredLocale": "पसंदीदा भाषा",
+    "role": "भूमिका",
+    "save": "परिवर्तन सहेजें",
+    "saved": "प्रोफ़ाइल अपडेट की गई।"
+  },
+  "dashboard": {
+    "title": "डैशबोर्ड",
+    "subtitle": "एक नज़र में आपका किराया।",
+    "activeTenancy": "सक्रिय टेनेंसी",
+    "noTenancy": "अभी तक कोई टेनेंसी दर्ज नहीं है।",
+    "annualRent": "वार्षिक किराया",
+    "landlord": "मकान मालिक",
+    "period": "लीज़ अवधि",
+    "upcomingCheques": "आगामी चेक",
+    "noCheques": "कोई आगामी चेक नहीं।",
+    "viewCheques": "चेक प्लानर खोलें",
+    "maintenance": "खुले रखरखाव अनुरोध",
+    "viewMaintenance": "रखरखाव ट्रैकर खोलें",
+    "ejari": "Ejari प्रगति",
+    "viewEjari": "Ejari सहायक खोलें",
+    "calculatorShortcut": "नई किराया वृद्धि जांचें",
+    "openCalculator": "RERA कैलकुलेटर खोलें",
+    "welcome": "वापसी पर स्वागत है{name}"
+  },
+  "landlord": {
+    "title": "संपत्तियाँ",
+    "subtitle": "अपनी स्वामित्व वाली संपत्तियों को प्रबंधित करें।",
+    "addProperty": "संपत्ति जोड़ें",
+    "address": "पता",
+    "area": "क्षेत्र",
+    "unitType": "यूनिट प्रकार",
+    "bedrooms": "बेडरूम",
+    "size": "आकार (वर्ग फुट)",
+    "empty": "अभी तक कोई संपत्ति नहीं। अपनी पहली संपत्ति जोड़ें।",
+    "tenancies": "टेनेंसी",
+    "noTenancies": "अभी तक कोई टेनेंसी लिंक नहीं है।",
+    "maintenanceRequests": "रखरखाव अनुरोध",
+    "noMaintenance": "अभी तक कोई रखरखाव अनुरोध नहीं।",
+    "tenant": "किरायेदार",
+    "rent": "किराया"
   }
 }
